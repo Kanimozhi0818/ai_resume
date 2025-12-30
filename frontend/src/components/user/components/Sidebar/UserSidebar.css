@@ -1,0 +1,246 @@
+/* =======================
+   Sidebar Container
+======================= */
+
+.sidebar {
+    width: 260px;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    padding: 64px 16px 24px;
+    /* 🔥 TOP SPACE RESERVED FOR TOGGLE */
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.sidebar.collapsed {
+    width: 80px;
+    padding: 64px 12px 24px;
+    /* 🔥 SAME TOP SPACE */
+}
+
+
+/* =======================
+   Sidebar Toggle
+======================= */
+
+.sidebar-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 20;
+}
+
+.sidebar-toggle:hover {
+    background: #e5e7eb;
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    right: 50%;
+    transform: translateX(50%);
+}
+
+
+/* =======================
+   Sidebar Brand
+======================= */
+
+.sidebar-brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    padding: 0 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar.collapsed .sidebar-brand {
+    justify-content: center;
+    font-size: 28px;
+    padding: 0 0 20px;
+}
+
+.brand-icon {
+    font-size: 24px;
+}
+
+
+/* =======================
+   Sidebar User (OPTIONAL)
+======================= */
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 12px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.sidebar.collapsed .sidebar-user {
+    justify-content: center;
+    padding: 12px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.user-email {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+
+/* =======================
+   Sidebar Navigation
+======================= */
+
+.sidebar-nav-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    /* 🔥 PUSH NAV DOWN */
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    min-height: 44px;
+    /* 🔥 PREVENT ICON OVERLAP */
+}
+
+.sidebar.collapsed .nav-item {
+    justify-content: center;
+    padding: 14px;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #667eea15, #764ba215);
+    border-left: 3px solid #667eea;
+}
+
+.sidebar.collapsed .nav-item.active {
+    border-left: none;
+}
+
+.nav-icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+.nav-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.nav-desc {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+
+/* =======================
+   Logout Button
+======================= */
+
+.logout-btn {
+    margin-top: 16px;
+    padding: 12px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.sidebar.collapsed .logout-btn {
+    padding: 12px 8px;
+    font-size: 18px;
+}
+
+.logout-btn:hover {
+    background: #fecaca;
+}
+
+
+/* =======================
+   Mobile Responsive
+======================= */
+
+@media (max-width: 768px) {
+    .sidebar {
+        left: -260px;
+        transition: left 0.3s;
+    }
+    .sidebar.open {
+        left: 0;
+    }
+}
